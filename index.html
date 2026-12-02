@@ -1867,6 +1867,7 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
                         <div class="tip-box info"><span class="tb-ico"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><span>만드는 동안 <b>진행 막대와 %</b>가 보여요. 보통 1~2분 걸려요. 중간에 <b>취소</b>도 할 수 있어요.</span></div>
                         <div class="tip-box ok"><span class="tb-ico"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg></span><span><b>"더 설정하기"</b>에 학원 소개를 한 번만 적어두면 다음부터 자동으로 불러와요.</span></div>
                         <div class="tip-box info"><span class="tb-ico"><svg class="ic" aria-hidden="true"><use href="#i-ruler"/></svg></span><span><b>글 길이</b>는 슬라이더나 숫자로 정해요. 정한 값은 <b>자동 저장</b>돼요.</span></div>
+                        <div class="tip-box info"><span class="tb-ico"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg></span><span><b>글 문체</b>는 격식체·부드러운 해요체·친근한 대화체·간결한 정보체 중에서 골라요. <b>누가 읽을 글인지</b> 고르면 어울리는 문체가 자동으로 골라지고, 직접 바꿔도 돼요.</span></div>
                         <div class="tip-box info"><span class="tb-ico"><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg></span><span>진행 막대 아래에 이번 글의 <b>예상 비용(달러)</b>이 나와요. 추정치이고, Gemini 무료 키는 한도 안에서 실제로 0원이에요.</span></div>
                         <div class="tip-box ok"><span class="tb-ico"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span><span>만든 글의 제목을 기억해서, 새 제목 중 <b>이전 글과 비슷한 것</b>에 표시해줘요. 같은 주제를 반복하지 않게 도와줘요.</span></div>
                     </div></div></div>
@@ -1889,11 +1890,32 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
                     </div></div></div>
                 </div>
 
+                <!-- 4. 이미지 만들기 -->
+                <div class="acc-item">
+                    <h3><button type="button" class="acc-head" aria-expanded="false" aria-controls="acc-p8" id="acc-h8">
+                        <span class="acc-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg></span>
+                        <span class="acc-title"><span class="acc-num">STEP 4</span>이미지 만들기<small>기본 · 주제 맞춤 · 사용자 3가지 방법</small></span>
+                        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    </button></h3>
+                    <div class="acc-panel" id="acc-p8" role="region" aria-labelledby="acc-h8"><div class="acc-inner"><div class="acc-body">
+                        <ol class="tip-steps">
+                            <li>글이 완성되면 아래에 <b>상승영어 이미지 만들기</b> 영역이 나와요.</li>
+                            <li><b>이미지 문구</b>를 골라요. <b>기본</b>은 처음 제공되는 문구, <b>주제 맞춤</b>은 이 글 주제에 맞게 AI가 고쳐 준 문구, <b>사용자</b>는 원하는 장면을 한글로 직접 적는 방법이에요.</li>
+                            <li><b>기본 · 주제 맞춤</b>: 쓸 카드를 눌러 선택하고(테두리가 굵어져요) <b>선택한 이미지 만들기</b>를 눌러요. 본문에 <b>[사진 1]</b> 위치가 자동으로 표시돼요.</li>
+                            <li><b>사용자</b>: 한글로 적고 <b>확인</b>을 누르면 AI가 영어 문구로 보강해 줘요. 문구를 확인하거나 고친 뒤 <b>이 문구로 이미지 1장 만들기</b>를 눌러요.</li>
+                        </ol>
+                        <div class="tip-box info"><span class="tb-ico"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></span><span>이미지 영역 아래쪽 <b>설정 바꾸기</b>에서 <b>가로·세로 모양, 화풍, 색감, 화질, 글자 없음</b>을 고를 수 있어요. 지금 설정은 옆의 작은 <b>칩</b>으로 보여요.</span></div>
+                        <div class="tip-box ok"><span class="tb-ico"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span><span>만들어진 이미지를 <b>누르면 크게</b> 보여요. 마음에 안 들면 이미지의 <b>🔁</b>로 다시 만들 수 있고, 새로 만든 것은 <b>위에서부터 쌓여요</b>. 예전 글을 열면 <b>만들었던 이미지와 적어 둔 문구도 함께</b> 나와요.</span></div>
+                        <div class="tip-box info"><span class="tb-ico"><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg></span><span>이미지 만들기 버튼 아래에 <b>예상 비용</b>이 나와요. 사용자 방식의 문구 보강은 글 만들 때와 같은 AI를 한 번 더 써요.</span></div>
+                        <div class="tip-box warn"><span class="tb-ico"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></span><span>이미지는 <b>Gemini·ChatGPT 키</b>로 만들 수 있어요. (Claude는 불가) Gemini 무료 키는 이미지가 막혀 있을 수 있어요. 그땐 ChatGPT 키를 쓰거나 카드의 <b>📋 문구 복사</b>로 다른 곳에서 만드세요. 이미지 속 <b>한글 글자는 깨질 수 있어요.</b></span></div>
+                    </div></div></div>
+                </div>
+
                 <!-- 4. 복사 방법 -->
                 <div class="acc-item">
                     <h3><button type="button" class="acc-head" aria-expanded="false" aria-controls="acc-p4" id="acc-h4">
                         <span class="acc-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
-                        <span class="acc-title"><span class="acc-num">STEP 4</span>복사하기 2가지 방법<small>서식 그대로 / 텍스트만</small></span>
+                        <span class="acc-title"><span class="acc-num">STEP 5</span>복사하기 2가지 방법<small>서식 그대로 / 텍스트만</small></span>
                         <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
                     </button></h3>
                     <div class="acc-panel" id="acc-p4" role="region" aria-labelledby="acc-h4"><div class="acc-inner"><div class="acc-body">
@@ -1914,7 +1936,7 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
                 <div class="acc-item">
                     <h3><button type="button" class="acc-head" aria-expanded="false" aria-controls="acc-p5" id="acc-h5">
                         <span class="acc-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span>
-                        <span class="acc-title"><span class="acc-num">STEP 5</span>네이버 블로그에 올리기<small>복사 → 붙여넣기 → 발행</small></span>
+                        <span class="acc-title"><span class="acc-num">STEP 6</span>네이버 블로그에 올리기<small>복사 → 붙여넣기 → 발행</small></span>
                         <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
                     </button></h3>
                     <div class="acc-panel" id="acc-p5" role="region" aria-labelledby="acc-h5"><div class="acc-inner"><div class="acc-body">
@@ -1948,8 +1970,6 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
                             <figcaption>① 제목 칸 ② 본문 칸(+사진) ③ 태그 칸 · 실제 화면과 조금 다를 수 있어요</figcaption>
                         </figure>
                         <div class="tip-box info"><span class="tb-ico"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg></span><span><b>이미지는 2가지 방법으로 넣어요.</b> ① <b>📋 이미지 복사</b> → 블로그 [사진 1] 자리에서 <span class="kbd">Ctrl</span>+<span class="kbd">V</span> ② <b>⬇️ 저장</b> → 블로그 <b>사진</b> 버튼으로 올리기 (여러 장은 <b>ZIP 하나</b>로 받아요)</span></div>
-                        <div class="tip-box info"><span class="tb-ico"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></span><span>이미지 영역 오른쪽 위 <b>⚙️</b>에서 <b>가로·세로 모양, 화풍, 색감, 화질</b>을 고를 수 있어요. 만들어진 이미지를 <b>누르면 크게</b> 볼 수 있어요. 이미지 카드 위의 <b>기본 ↔ 주제 맞춤</b> 스위치로 이 글 주제에 맞는 문구로 바꿀 수 있고, 예전 글을 열면 <b>만들었던 이미지도 함께</b> 나와요.</span></div>
-                        <div class="tip-box warn"><span class="tb-ico"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></span><span>이미지는 <b>Gemini·ChatGPT 키</b>로 만들 수 있어요. (Claude는 불가) Gemini 무료 키는 이미지가 막혀 있을 수 있어요. 그땐 ChatGPT 키를 쓰거나 카드의 <b>📋 문구 복사</b>로 다른 곳에서 만드세요.</span></div>
                         <div class="tip-box info"><span class="tb-ico"><svg class="ic" aria-hidden="true"><use href="#i-mobile"/></svg></span><span><b>휴대폰</b>은 네이버 앱 → <b>블로그 → 글쓰기</b>. 붙여넣기는 입력 칸을 <b>길게 눌러</b> 선택해요.</span></div>
                     </div></div></div>
                 </div>
@@ -1958,7 +1978,7 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
                 <div class="acc-item">
                     <h3><button type="button" class="acc-head" aria-expanded="false" aria-controls="acc-p6" id="acc-h6">
                         <span class="acc-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-mobile"/></svg></span>
-                        <span class="acc-title"><span class="acc-num">STEP 6</span>휴대폰에서 쓰기<small>링크로 접속하는 게 가장 편해요</small></span>
+                        <span class="acc-title"><span class="acc-num">STEP 7</span>휴대폰에서 쓰기<small>링크로 접속하는 게 가장 편해요</small></span>
                         <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
                     </button></h3>
                     <div class="acc-panel" id="acc-p6" role="region" aria-labelledby="acc-h6"><div class="acc-inner"><div class="acc-body">
