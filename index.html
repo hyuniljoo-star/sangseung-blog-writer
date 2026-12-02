@@ -1682,6 +1682,24 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
 .prompt-card .bg-purple-600 { border-radius: 12px !important; background: linear-gradient(180deg, #dfc672, #c19c33); color: #2b2208; }
 /* v4.5.2 이미지 카드 제목 글자 150퍼센트 (12px -> 18px) */
 #home-prompts .prompt-card .text-xs.font-semibold { font-size: 18px !important; line-height: 1.35; }
+
+/* ===== v4.6: 단계 이동 바, 폰 전용 숨김, 이미지 가로 기본 ===== */
+.mobile-bar { display: none !important; }
+.step-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9000; display: none; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,253,246,.96); backdrop-filter: blur(8px); border-top: 1px solid var(--cream-line); box-shadow: 0 -8px 24px rgba(38,42,54,.1); }
+.step-nav.show { display: block; }
+.sn-track { display: flex; gap: 8px; width: max-content; max-width: 100%; margin: 0 auto; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.sn-track::-webkit-scrollbar { display: none; }
+.sn-btn { flex: none; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 1px solid #d9d4c4; background: #fff; color: var(--ink); font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; white-space: nowrap; box-shadow: 0 3px 0 var(--btn-edge); }
+.sn-btn.hidden { display: none; }
+.sn-btn:active { box-shadow: inset 0 3px 6px rgba(38,42,54,.18); }
+.sn-btn.on { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); border-color: var(--gold-deep); color: #2b2208; }
+@media (min-width: 1024px) { .step-nav, .step-nav.show { display: none; } }
+@media (max-width: 1023px) { main { padding-bottom: 96px; } .toast-message { bottom: auto; } }
+.img-card img { aspect-ratio: auto; height: auto; object-fit: contain; }
+@media (max-width: 767px) {
+  .ph-hide { display: none !important; }
+  .pm-row .pc-toggle { margin-left: auto; margin-right: auto; }
+}
     </style>
 </head>
 <body>
@@ -2094,10 +2112,10 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
         </div>
 
         <section>
-            <div class="bg-white rounded-2xl card-shadow p-5 md:p-6 mb-6">
+            <div id="sec-input" class="bg-white rounded-2xl card-shadow p-5 md:p-6 mb-6">
                 <label class="field-label" for="keyword-input"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> 어떤 주제로 글을 쓸까요?</label>
                 <input type="text" id="keyword-input" class="big-input" enterkeyhint="go" autocomplete="off" placeholder="예: 영어 공부 방법, 수능 영어 고득점 전략">
-                <div class="chip-row" id="keyword-examples" aria-label="주제 예시">
+                <div class="chip-row ph-hide" id="keyword-examples" aria-label="주제 예시">
                     <button type="button" class="chip">수능 영어 고득점 전략</button>
                     <button type="button" class="chip">내신 영어 시험 대비법</button>
                     <button type="button" class="chip">초등 영어 학원 고르는 법</button>
@@ -2113,7 +2131,7 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
                             <option value="expert">교육 전문가 (논리적·입시 데이터)</option>
                             <option value="info">순수 교육 정보 (홍보 없음)</option>
                         </select>
-                        <p class="field-help">고른 대상에 맞춰 말투와 이야기 방식이 달라져요.</p>
+                        <p class="field-help ph-hide">고른 대상에 맞춰 말투와 이야기 방식이 달라져요.</p>
                     </div>
                     <div>
                         <span class="field-label" id="ad-label"><svg class="ic" aria-hidden="true"><use href="#i-megaphone"/></svg> 학원 홍보를 얼마나 넣을까요?</span>
@@ -2142,7 +2160,7 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
                     <div class="adv-body">
                         <label class="field-label" for="promotion-details" style="font-size:16px;"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg> 학원 소개·특별 지시사항</label>
                         <textarea id="promotion-details" rows="5" class="big-input" style="min-height:130px;" placeholder="예: 상승 영어는 1:1 맞춤 수업을 제공하며, 수능 영어 전문 강사진이 있습니다. 입시 데이터와 최신 트렌드를 반영한 커리큘럼을 운영합니다..."></textarea>
-                        <p class="field-help">한 번 적어두면 이 기기에 저장돼요. 비워두면 선택한 홍보 정도에 맞춰 자동으로 소개 문구가 들어가요.</p>
+                        <p class="field-help ph-hide">한 번 적어두면 이 기기에 저장돼요. 비워두면 선택한 홍보 정도에 맞춰 자동으로 소개 문구가 들어가요.</p>
 
                         <div class="search-toggle-container hidden" style="margin-top:16px;">
                             <div class="search-toggle-wrapper">
@@ -2170,13 +2188,13 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
                         </div>
                         <input type="range" id="len-range" class="len-range" min="1500" max="5000" step="100" aria-label="글 길이 슬라이더">
                         <div class="len-scale" aria-hidden="true"><span>1,500</span><span>3,000</span><span>5,000</span></div>
-                        <div id="len-presets" class="chip-row" style="margin-top:8px;">
+                        <div id="len-presets" class="chip-row ph-hide" style="margin-top:8px;">
                             <button type="button" class="chip" data-v="2000">짧게 2,000</button>
                             <button type="button" class="chip" data-v="3000">보통 3,000</button>
                             <button type="button" class="chip" data-v="4000">길게 4,000</button>
                         </div>
-                        <p class="field-help" id="len-hint" style="margin-top:6px;"></p>
-                        <p class="field-help">AI가 글자 수를 딱 맞추지는 못해요. 목표의 ±10% 정도 차이가 날 수 있어요. 정한 값은 자동 저장돼요.</p>
+                        <p class="field-help ph-hide" id="len-hint" style="margin-top:6px;"></p>
+                        <p class="field-help ph-hide">AI가 글자 수를 딱 맞추지는 못해요. 목표의 ±10% 정도 차이가 날 수 있어요. 정한 값은 자동 저장돼요.</p>
                     </div>
                     <div class="len-divider" aria-hidden="true"></div>
                     <div class="tone-pane">
@@ -2189,7 +2207,7 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
                             <ul id="tone-list" class="dd-list" role="listbox" aria-labelledby="tone-label" tabindex="-1"></ul>
                         </div>
                         <p class="tone-sample" id="tone-sample"></p>
-                        <p class="field-help">대상을 고르면 어울리는 문체가 자동으로 골라져요. 직접 바꿔도 돼요.</p>
+                        <p class="field-help ph-hide">대상을 고르면 어울리는 문체가 자동으로 골라져요. 직접 바꿔도 돼요.</p>
                     </div>
                 </div>
                 <div class="gen-row">
@@ -2199,7 +2217,7 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
                     </div>
                     <button type="button" id="generate-home-btn" class="generate-btn py-3 rounded-xl"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg> 글 만들기 시작</button>
                 </div>
-                <p class="gen-caption">먼저 제목 20개가 나와요. 마음에 드는 제목을 누르면 본문이 완성돼요.</p>
+                <p class="gen-caption ph-hide">먼저 제목 20개가 나와요. 마음에 드는 제목을 누르면 본문이 완성돼요.</p>
             </div>
 
             <!-- 진행 카드 -->
@@ -2268,13 +2286,13 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
                     <button type="button" id="copy-all-plain" class="linkbtn">텍스트만</button>
                 </div>
 
-                <div class="result-box">
+                <div id="sec-content" class="result-box">
                     <div class="flex items-center justify-between gap-3 mb-3 flex-wrap">
                         <div class="flex items-center gap-2 flex-wrap">
                             <h2 class="text-xl font-bold text-gray-800"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg> 네이버 블로그 본문</h2>
                             <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold">네이버 블로그용</span>
                         </div>
-                        <div class="editor-hint"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> 글을 눌러서 바로 고칠 수 있어요</div>
+                        <div class="editor-hint ph-hide"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> 글을 눌러서 바로 고칠 수 있어요</div>
                     </div>
                     <div class="copy-pair mb-4">
                         <button type="button" id="copy-content-rich" class="copy-big rich"><span class="ab ab-a">A</span> 서식 그대로 복사</button>
@@ -2284,7 +2302,7 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
                     <div id="home-char-count" class="char-count"></div>
                 </div>
 
-                <div class="result-box">
+                <div id="sec-tags" class="result-box">
                     <div class="flex items-center justify-between gap-3 mb-4 flex-wrap">
                         <div class="flex items-center gap-2 flex-wrap">
                             <h2 class="text-xl font-bold text-gray-800"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg> 태그 20개</h2>
@@ -2298,16 +2316,16 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
                     <div id="home-tags-wrap" class="tags-collapsed">
                         <div id="home-tags-list" class="flex flex-wrap"></div>
                     </div>
-                    <p class="field-help">태그를 하나씩 눌러도 복사돼요.</p>
+                    <p class="field-help ph-hide">태그를 하나씩 눌러도 복사돼요.</p>
                 </div>
 
-                <div class="nanobanana-box">
+                <div id="sec-image" class="nanobanana-box">
                     <div class="flex items-center justify-between gap-3 mb-4 flex-wrap">
                         <div class="flex items-center gap-3">
                             <span class="hdr-ico"><svg class="ic ic-xl" aria-hidden="true"><use href="#i-image"/></svg></span>
                             <div>
                                 <h3 class="text-xl font-bold text-yellow-300">상승영어 이미지 만들기</h3>
-                                <p class="text-yellow-200 text-sm">쓸 이미지 카드를 체크하면 본문에 <b>[사진 1]</b> 위치가 자동으로 들어가요</p>
+                                <p class="text-yellow-200 text-sm ph-hide">쓸 이미지 카드를 체크하면 본문에 <b>[사진 1]</b> 위치가 자동으로 들어가요</p>
                             </div>
                         </div>
                         <div class="flex items-center gap-3">
@@ -2356,7 +2374,7 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
                             <span id="custom-count" class="custom-count">0 / 300</span>
                             <button type="button" id="custom-ok" class="pg-btn primary" disabled>확인 · 문구 만들기</button>
                         </div>
-                        <p class="field-help">AI가 입력한 내용을 중심으로 이미지 문구를 보강해요. 이미지 안의 한글 글자는 깨질 수 있어서, 글자는 되도록 적지 않는 게 좋아요.</p>
+                        <p class="field-help ph-hide">AI가 입력한 내용을 중심으로 이미지 문구를 보강해요. 이미지 안의 한글 글자는 깨질 수 있어서, 글자는 되도록 적지 않는 게 좋아요.</p>
                         <div id="custom-result" class="custom-result hidden">
                             <div class="custom-result-head"><b>AI가 보강한 이미지 문구</b><span>(영어 · 직접 고쳐도 돼요)</span></div>
                             <textarea id="custom-prompt" class="big-input" rows="4"></textarea>
@@ -2380,11 +2398,17 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
         </section>
     </main>
 
-    <!-- 모바일 하단 고정 복사 바 -->
-    <div id="mobile-bar" class="mobile-bar" aria-label="빠른 복사">
-        <button type="button" id="mb-rich" class="copy-big rich"><span class="ab ab-a">A</span> 서식 복사</button>
-        <button type="button" id="mb-plain" class="copy-big plain"><span class="ab ab-b">B</span> 텍스트 복사</button>
-    </div>
+    <!-- 단계 이동 바 (폰·태블릿) -->
+    <nav id="step-nav" class="step-nav" aria-label="단계 이동">
+        <div class="sn-track">
+            <button type="button" class="sn-btn" data-t="sec-input">입력</button>
+            <button type="button" class="sn-btn" data-t="home-titles-section">제목</button>
+            <button type="button" class="sn-btn" data-t="sec-content">본문</button>
+            <button type="button" class="sn-btn" data-t="sec-tags">태그</button>
+            <button type="button" class="sn-btn" data-t="sec-image">이미지 만들기</button>
+            <button type="button" class="sn-btn" data-t="img-gallery">만든 이미지</button>
+        </div>
+    </nav>
 
     <footer class="bg-gray-800 text-white py-8 mt-16">
         <div class="max-w-4xl mx-auto px-4 text-center">
@@ -3597,7 +3621,6 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
         // ==================== 홈판 콘텐츠 생성: 1차 (제목 20개) ====================
         function resetResults() {
             ['home-research-section', 'home-titles-section', 'home-content-section'].forEach(function (id) { $(id).classList.add('hidden'); });
-            $('mobile-bar').classList.remove('show');
             clearLog('home-log');
             generatedTitles = []; generatedTags = []; generatedContent = ''; selectedTitle = '';
             $('home-titles-list').scrollTop = 0; $('dup-note').textContent = '';
@@ -3843,7 +3866,6 @@ ${titleContext}${personaContext}${avoidContext()}
             $('home-tags-list').innerHTML = '';
             $('home-prompts').innerHTML = '';
             imgReset();
-            $('mobile-bar').classList.remove('show');
 
             beginBusy();
             state.abort = new AbortController();
@@ -3965,7 +3987,6 @@ ${titleContext}${personaContext}${avoidContext()}
             });
             if (!generatedTags.length) tagsContainer.innerHTML = '<span class="text-gray-400 text-sm">태그가 없어요. 다른 제목을 눌러 다시 만들어 보세요.</span>';
             $('home-content-section').classList.remove('hidden');
-            $('mobile-bar').classList.add('show');
             $('home-content-text').scrollTop = 0;
             refreshMarkers();
         }
@@ -4690,7 +4711,7 @@ ${titleContext}${personaContext}${avoidContext()}
         }
 
         // ---------- 이미지 설정 (모양 · 화풍 · 색감 · 화질 · 글자) ----------
-        const IMGSET_DEF = { ratio: '1:1', style: 'photo', color: 'default', quality: 'low', notext: '0' };
+        const IMGSET_DEF = { ratio: '3:2', style: 'photo', color: 'default', quality: 'low', notext: '0' };
         const IMGSET = Object.assign({}, IMGSET_DEF);
         const IMGSET_LABEL = {
             ratio: { '1:1': '정사각', '3:2': '가로', '2:3': '세로' },
@@ -4942,7 +4963,35 @@ ${titleContext}${personaContext}${avoidContext()}
             } finally { IMGP.busy = false; syncPmUI(); }
         }
 
+        function setupStepNav() {
+            var nav = $('step-nav'); if (!nav) return;
+            var btns = [].slice.call(nav.querySelectorAll('.sn-btn'));
+            function vis(id) { var e = $(id); return !!(e && !e.classList.contains('hidden') && e.offsetParent !== null && !e.closest('.hidden')); }
+            function update() {
+                var shown = [];
+                btns.forEach(function (b) { var v = vis(b.dataset.t); b.classList.toggle('hidden', !v); if (v) shown.push(b); });
+                nav.classList.toggle('show', shown.length >= 2);
+                var cur = null;
+                shown.forEach(function (b) { var r = $(b.dataset.t).getBoundingClientRect(); if (r.top <= window.innerHeight * 0.35) cur = b; });
+                if (!cur && shown.length) cur = shown[0];
+                btns.forEach(function (b) { b.classList.toggle('on', b === cur); });
+                if (cur && cur !== nav._cur) { nav._cur = cur; var t = cur.parentNode; var x = cur.offsetLeft - (t.clientWidth - cur.offsetWidth) / 2; if (t.scrollWidth > t.clientWidth) t.scrollTo({ left: x, behavior: 'smooth' }); }
+            }
+            btns.forEach(function (b) {
+                b.addEventListener('click', function () {
+                    var e = $(b.dataset.t); if (!e) return;
+                    var y = e.getBoundingClientRect().top + window.pageYOffset - 70;
+                    window.scrollTo({ top: b.dataset.t === 'sec-input' ? 0 : y, behavior: 'smooth' });
+                });
+            });
+            var tm = null; function soon() { if (tm) return; tm = setTimeout(function () { tm = null; update(); }, 120); }
+            window.addEventListener('scroll', soon, { passive: true });
+            window.addEventListener('resize', soon);
+            new MutationObserver(soon).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+            update();
+        }
         function setupV42() {
+            setupStepNav();
             setupToneDD(); initAdvBoxes();
             // 글자수
             $('len-range').addEventListener('input', function () { setLen(this.value, true); });
@@ -5157,8 +5206,6 @@ ${titleContext}${personaContext}${avoidContext()}
             $('copy-all-plain').addEventListener('click', function () { copyAll(false); });
             $('copy-content-rich').addEventListener('click', function () { copyBody(true); });
             $('copy-content-plain').addEventListener('click', function () { copyBody(false); });
-            $('mb-rich').addEventListener('click', function () { copyBody(true); });
-            $('mb-plain').addEventListener('click', function () { copyBody(false); });
             $('copy-home-tags-btn').addEventListener('click', function () { copyToClipboard(tagsText(), '✅ 태그를 복사했어요'); });
             $('home-content-text').addEventListener('input', updateCharCount);
             setupV42();
