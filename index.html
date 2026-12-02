@@ -1700,6 +1700,26 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
   .ph-hide { display: none !important; }
   .pm-row .pc-toggle { margin-left: auto; margin-right: auto; }
 }
+
+/* ===== v4.6.1: 폰 이미지 카드 (폴드 등 좁은 화면) ===== */
+.pcc-n { display: none; }
+@media (max-width: 767px) {
+  #home-prompts, #home-prompts .prompt-card { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .nanobanana-box { overflow: hidden; }
+  #home-prompts .prompt-card { padding-left: 12px !important; padding-right: 12px !important; }
+  #home-prompts .prompt-card > div:first-child { gap: 8px; flex-wrap: nowrap; }
+  #home-prompts .prompt-card > div:first-child > .flex { min-width: 0; flex: 1 1 0; gap: 8px; }
+  #home-prompts .prompt-card .text-xs.font-semibold { min-width: 0; overflow-wrap: anywhere; font-size: clamp(15px, 4.6vw, 18px) !important; }
+  #home-prompts .pc-copy { flex: none; padding: 6px 10px; }
+  .prompt-card .pc-order { display: none !important; }
+  .prompt-card[data-no] .pc-copy { pointer-events: none; background: #fdf6dc; border-color: #e3cf86; color: #6b5412; }
+  .prompt-card[data-no] .pc-copy .ic, .prompt-card[data-no] .pcc-t { display: none; }
+  .prompt-card[data-no] .pcc-n { display: inline; }
+}
+@media (max-width: 767px) {
+  #home-prompts > * { grid-template-columns: minmax(0, 1fr) !important; min-width: 0; }
+  .nanobanana-box { padding-left: 14px; padding-right: 14px; }
+}
     </style>
 </head>
 <body>
@@ -2412,7 +2432,7 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
 
     <footer class="bg-gray-800 text-white py-8 mt-16">
         <div class="max-w-4xl mx-auto px-4 text-center">
-            <p class="text-gray-400">© 2025 상승 영어 블로그 글작성기</p>
+            <p class="text-gray-400">상승 영어 블로그 글작성기</p>
             <p class="text-gray-500 text-sm mt-2">학원 마케팅 전용 툴 | Gemini · ChatGPT · Claude 선택 사용 + 6가지 제목 패턴 | Powered by 디노 ai</p>
         </div>
     </footer>
@@ -4362,7 +4382,7 @@ ${titleContext}${personaContext}${avoidContext()}
                 var ttl = card.querySelector('.text-xs.font-semibold');
                 if (ttl) ttl.textContent = ttl.textContent.replace(/\s*\([^)]*\)\s*$/, '');
                 var hint = card.querySelector('span.text-purple-500');
-                if (hint) hint.outerHTML = '<button type="button" class="pc-copy" data-act="copy-prompt">' + ICO('clipboard') + ' 문구 복사</button>';
+                if (hint) hint.outerHTML = '<button type="button" class="pc-copy" data-act="copy-prompt">' + ICO('clipboard') + '<span class="pcc-t"> 문구 복사</span><span class="pcc-n"></span></button>';
                 var left = card.querySelector('.flex.items-center.gap-2');
                 if (left && !left.querySelector('.pc-tick')) {
                     left.insertAdjacentHTML('afterbegin', '<span class="pc-tick" aria-hidden="true">✓</span>');
@@ -4427,6 +4447,8 @@ ${titleContext}${personaContext}${avoidContext()}
                 var o = card.querySelector('.pc-order');
                 var no = cardNo(i); card.classList.toggle('made', cardMade(i));
                 if (o) o.textContent = no ? '사진 ' + no : '';
+                var cn = card.querySelector('.pcc-n'); if (cn) cn.textContent = no ? '사진 ' + no : '';
+                if (no) card.dataset.no = '1'; else delete card.dataset.no;
             });
             if (markers !== false) refreshMarkers();
             refreshImgBar();
