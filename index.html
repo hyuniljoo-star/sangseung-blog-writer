@@ -1587,6 +1587,101 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
 @keyframes customIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @media (max-width: 520px) { .custom-actions .pg-btn, .custom-meta .pg-btn { flex: 1 1 100%; } .pm-opt { min-width: 70px; padding: 0 8px; font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .custom-result { animation: none; } }
+
+/* v4.4.1 설정 팝업: 저장 버튼과 연락처 영역 사이 구분선 */
+.set-sec.set-divider { border-top: 1.5px solid var(--cream-line); margin-top: 28px; padding-top: 24px; }
+
+/* ===== v4.5 ===== */
+/* 글 길이 + 문체: 좌/우 구역 */
+.len-split { display: grid; grid-template-columns: minmax(0, 1.2fr) 1px minmax(0, 1fr); gap: 0 26px; padding: 18px 20px 16px; overflow: visible; }
+.len-divider { background: linear-gradient(180deg, transparent, var(--cream-line) 12%, var(--cream-line) 88%, transparent); width: 1px; }
+.len-split .len-range { width: 100%; }
+.tone-pane { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.tone-pane .field-label { margin: 0; }
+.tone-pane .field-help { margin: 0; }
+.tone-sample { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--cream); border: 1px solid var(--cream-line); color: #6b5a1a; font-size: 13.5px; line-height: 1.55; }
+@media (max-width: 760px) {
+  .len-split { grid-template-columns: 1fr; gap: 18px 0; }
+  .len-divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--cream-line) 12%, var(--cream-line) 88%, transparent); }
+}
+/* 부드러운 드롭다운 */
+.dd { position: relative; }
+.dd-btn { width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px; background: #fff; border: 1.5px solid #dcd9d0; border-radius: 12px; cursor: pointer; font-family: inherit; text-align: left; color: var(--ink); box-shadow: 0 2px 0 var(--btn-edge), 0 4px 10px rgba(38,42,54,.06); transition: border-color .2s, box-shadow .2s; }
+.dd-btn:hover { border-color: var(--gold); }
+.dd.open .dd-btn, .dd-btn:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(232,185,35,.3); outline: none; }
+.dd-val { display: flex; flex-direction: column; min-width: 0; }
+.dd-val b { font-size: 16px; font-weight: 800; }
+.dd-val small { font-size: 12.5px; color: #8a8576; font-weight: 600; }
+.dd-chev { flex: none; color: var(--gold-deep); transition: transform .3s cubic-bezier(.4,0,.2,1); }
+.dd.open .dd-chev { transform: rotate(180deg); }
+.dd-list { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 40; margin: 0; padding: 6px; list-style: none; background: #fff; border: 1.5px solid var(--cream-line); border-radius: 14px; box-shadow: 0 14px 32px rgba(38,42,54,.16);
+  opacity: 0; visibility: hidden; transform: translateY(-8px) scale(.98); transform-origin: top center; pointer-events: none;
+  transition: opacity .2s ease, transform .24s cubic-bezier(.22,.61,.36,1), visibility 0s linear .24s; }
+.dd.open .dd-list { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition: opacity .2s ease, transform .24s cubic-bezier(.22,.61,.36,1), visibility 0s; }
+.dd-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 10px; cursor: pointer; outline: none; transition: background .15s; }
+.dd-list li:hover, .dd-list li:focus { background: #faf6e6; }
+.dd-opt-txt { display: flex; flex-direction: column; }
+.dd-opt-txt b { font-size: 15px; font-weight: 800; color: var(--ink); }
+.dd-opt-txt small { font-size: 12.5px; color: #8a8576; font-weight: 600; }
+.dd-check { color: var(--gold-deep); opacity: 0; transform: scale(.6); transition: opacity .2s, transform .2s; }
+.dd-list li[aria-selected="true"] { background: var(--cream); }
+.dd-list li[aria-selected="true"] .dd-check { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .dd-list, .dd.open .dd-list, .dd-chev, .dd-check { transition: none; } }
+
+/* 사용할 AI + 글 만들기 시작: 한 줄 */
+.gen-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 6px 0 0; flex-wrap: wrap; }
+.gen-row .ai-pick { flex: 0 1 380px; margin: 0; }
+.gen-row .ai-pick-select { max-width: 280px; }
+.gen-row .generate-btn { margin: 0 0 0 auto; min-width: 240px; flex: 0 0 auto; min-height: 58px; font-size: 20px !important; padding: 0 30px; }
+@media (max-width: 640px) {
+  .gen-row { flex-direction: column; align-items: stretch; gap: 12px; }
+  .gen-row .ai-pick { flex: 1 1 auto; }
+  .gen-row .ai-pick-select { max-width: none; }
+  .gen-row .generate-btn { width: 100%; min-width: 0; margin: 0; }
+}
+
+/* 접기/펼치기 상자 */
+.adv-body { box-sizing: border-box; }
+.adv-box > summary .adv-arrow { transform: none; transition: transform .35s cubic-bezier(.4,0,.2,1); }
+.adv-box.is-open > summary .adv-arrow { transform: rotate(180deg); }
+.adv-box[open]:not(.is-open) > summary .adv-arrow { transform: none; }
+
+/* 본문 카드: 편집 안내 칩은 제목 줄 오른쪽 위 */
+.result-box .editor-hint { margin: 0; }
+
+/* 이미지 만들기 바: 위계 정리 */
+.img-bar { padding: 18px 20px 16px; }
+.img-bar-row { align-items: flex-start; gap: 14px 24px; }
+.img-bar-title { flex: 1 1 260px; min-width: 0; }
+.ibt-main { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ibt-main b { font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
+.img-count-pill { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #2b2208; background: linear-gradient(180deg, var(--gold-hi), var(--gold-lo)); box-shadow: 0 1px 0 var(--gold-deep); transition: background .25s, color .25s; }
+.img-count-pill.zero { background: #efece1; color: #8a8576; box-shadow: none; }
+.img-bar-title .img-bar-sub { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+.img-bar-sub .linkbtn { text-decoration: none; font-size: 13px; font-weight: 700; min-height: 32px; padding: 0 12px; border: 1px solid var(--cream-line); border-radius: 999px; background: #fff; color: #6b5a1a; }
+.img-bar-sub .linkbtn:hover { background: var(--cream); }
+.img-bar-act { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.img-bar-act .img-cost { margin: 0; text-align: right; font-size: 12.5px; color: #8a8576; font-weight: 600; }
+.img-bar-act .img-cost b { color: var(--ink); font-weight: 800; }
+.img-set-row { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--cream-line); }
+.img-set-label { font-size: 13px; font-weight: 800; color: #6b6556; }
+.img-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.img-chip { padding: 3px 11px; border-radius: 999px; background: var(--cream); border: 1px solid var(--cream-line); font-size: 12.5px; font-weight: 700; color: #6b5a1a; }
+.img-set-row .img-set-sum { display: inline-flex; align-items: center; gap: 5px; margin: 0 0 0 auto; text-decoration: none; font-size: 13px; font-weight: 700; min-height: 34px; padding: 0 12px; border: 1px solid #dcd9d0; border-radius: 999px; background: #fff; color: var(--ink); box-shadow: 0 2px 0 var(--btn-edge); }
+.img-set-row .img-set-sum:active { box-shadow: inset 0 2px 3px rgba(38,42,54,.15); }
+.img-set-row .img-set-sum .ic { width: 1.05em; height: 1.05em; color: var(--gold-deep); }
+@media (max-width: 640px) {
+  .img-bar-act { width: 100%; align-items: stretch; margin-left: 0; }
+  .img-bar-act .img-cost { text-align: left; }
+  .img-set-row .img-set-sum { margin-left: 0; }
+}
+.img-bar-title #img-count.img-count-pill { color: #2b2208; }
+.img-bar-title #img-count.img-count-pill.zero { color: #8a8576; }
+
+/* v4.5.1 카드 번호: 둥근 네모 + 채도 70퍼센트 */
+.prompt-card .bg-purple-600 { border-radius: 12px !important; background: linear-gradient(180deg, #dfc672, #c19c33); color: #2b2208; }
+/* v4.5.2 이미지 카드 제목 글자 150퍼센트 (12px -> 18px) */
+#home-prompts .prompt-card .text-xs.font-semibold { font-size: 18px !important; line-height: 1.35; }
     </style>
 </head>
 <body>
@@ -1688,7 +1783,7 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
                 <p class="field-help">있으면 최신 자료를 검색해서 글이 더 정확해져요. 월 1,000회 무료 · <a class="tip-link" href="https://tavily.com" target="_blank" rel="noopener noreferrer">Tavily 키 받기 →</a></p>
             </div>
 
-            <div class="set-sec">
+            <div class="set-sec set-divider">
                 <div class="set-h"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> 글 끝에 붙일 학원 연락처 <span class="text-xs font-semibold text-gray-400">(선택 · 자동 저장)</span></div>
                 <input type="text" id="contact-addr" class="mini-input" placeholder="학원 주소" aria-label="학원 주소">
                 <input type="tel" id="contact-tel" class="mini-input" placeholder="전화번호" aria-label="전화번호">
@@ -2047,26 +2142,43 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
                     </div>
                 </details>
 
-                <div class="len-box">
-                    <div class="len-head">
-                        <label class="field-label" for="len-num" style="margin:0;"><svg class="ic" aria-hidden="true"><use href="#i-ruler"/></svg> 글 길이 <span class="text-xs font-semibold text-gray-400">(글자 수)</span></label>
-                        <span class="len-input"><input type="number" id="len-num" class="big-input" min="1000" max="6000" step="100" inputmode="numeric" aria-label="목표 글자 수"><b>자</b></span>
+                <div class="len-box len-split">
+                    <div class="len-left">
+                        <div class="len-head">
+                            <label class="field-label" for="len-num" style="margin:0;"><svg class="ic" aria-hidden="true"><use href="#i-ruler"/></svg> 글 길이 <span class="text-xs font-semibold text-gray-400">(글자 수)</span></label>
+                            <span class="len-input"><input type="number" id="len-num" class="big-input" min="1000" max="6000" step="100" inputmode="numeric" aria-label="목표 글자 수"><b>자</b></span>
+                        </div>
+                        <input type="range" id="len-range" class="len-range" min="1500" max="5000" step="100" aria-label="글 길이 슬라이더">
+                        <div class="len-scale" aria-hidden="true"><span>1,500</span><span>3,000</span><span>5,000</span></div>
+                        <div id="len-presets" class="chip-row" style="margin-top:8px;">
+                            <button type="button" class="chip" data-v="2000">짧게 2,000</button>
+                            <button type="button" class="chip" data-v="3000">보통 3,000</button>
+                            <button type="button" class="chip" data-v="4000">길게 4,000</button>
+                        </div>
+                        <p class="field-help" id="len-hint" style="margin-top:6px;"></p>
+                        <p class="field-help">AI가 글자 수를 딱 맞추지는 못해요. 목표의 ±10% 정도 차이가 날 수 있어요. 정한 값은 자동 저장돼요.</p>
                     </div>
-                    <input type="range" id="len-range" class="len-range" min="1500" max="5000" step="100" aria-label="글 길이 슬라이더">
-                    <div class="len-scale" aria-hidden="true"><span>1,500</span><span>3,000</span><span>5,000</span></div>
-                    <div id="len-presets" class="chip-row" style="margin-top:8px;">
-                        <button type="button" class="chip" data-v="2000">짧게 2,000</button>
-                        <button type="button" class="chip" data-v="3000">보통 3,000</button>
-                        <button type="button" class="chip" data-v="4000">길게 4,000</button>
+                    <div class="len-divider" aria-hidden="true"></div>
+                    <div class="tone-pane">
+                        <span class="field-label" id="tone-label"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> 글 문체</span>
+                        <div class="dd" id="tone-dd">
+                            <button type="button" id="tone-btn" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="tone-label tone-btn">
+                                <span class="dd-val"><b id="tone-name"></b><small id="tone-ex"></small></span>
+                                <svg class="dd-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                            </button>
+                            <ul id="tone-list" class="dd-list" role="listbox" aria-labelledby="tone-label" tabindex="-1"></ul>
+                        </div>
+                        <p class="tone-sample" id="tone-sample"></p>
+                        <p class="field-help">대상을 고르면 어울리는 문체가 자동으로 골라져요. 직접 바꿔도 돼요.</p>
                     </div>
-                    <p class="field-help" id="len-hint" style="margin-top:6px;"></p>
-                    <p class="field-help">AI가 글자 수를 딱 맞추지는 못해요. 목표의 ±10% 정도 차이가 날 수 있어요. 정한 값은 자동 저장돼요.</p>
                 </div>
-                <div class="ai-pick">
-                    <label for="ai-select" class="ai-pick-label"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg> 사용할 AI</label>
-                    <select id="ai-select" class="big-input ai-pick-select" aria-label="사용할 AI 선택"></select>
+                <div class="gen-row">
+                    <div class="ai-pick">
+                        <label for="ai-select" class="ai-pick-label"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg> 사용할 AI</label>
+                        <select id="ai-select" class="big-input ai-pick-select" aria-label="사용할 AI 선택"></select>
+                    </div>
+                    <button type="button" id="generate-home-btn" class="generate-btn py-3 rounded-xl"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg> 글 만들기 시작</button>
                 </div>
-                <button type="button" id="generate-home-btn" class="generate-btn py-3 rounded-xl"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg> 글 만들기 시작</button>
                 <p class="gen-caption">먼저 제목 20개가 나와요. 마음에 드는 제목을 누르면 본문이 완성돼요.</p>
             </div>
 
@@ -2142,12 +2254,12 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
                             <h2 class="text-xl font-bold text-gray-800"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg> 네이버 블로그 본문</h2>
                             <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold">네이버 블로그용</span>
                         </div>
+                        <div class="editor-hint"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> 글을 눌러서 바로 고칠 수 있어요</div>
                     </div>
                     <div class="copy-pair mb-4">
                         <button type="button" id="copy-content-rich" class="copy-big rich"><span class="ab ab-a">A</span> 서식 그대로 복사</button>
                         <button type="button" id="copy-content-plain" class="copy-big plain"><span class="ab ab-b">B</span> 텍스트만 복사</button>
                     </div>
-                    <div class="editor-hint"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> 글을 눌러서 바로 고칠 수 있어요</div>
                     <div id="home-content-text" class="content-scroll content-text" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="본문 (수정 가능)"></div>
                     <div id="home-char-count" class="char-count"></div>
                 </div>
@@ -2182,22 +2294,27 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
                             <button type="button" id="photo-reset-btn" class="photo-reset-btn" style="min-height:48px;min-width:48px;" title="이미지 프롬프트 재생성" aria-label="이미지 프롬프트 다시 만들기">
                                 <span><svg class="ic ic-lg" aria-hidden="true"><use href="#i-refresh"/></svg></span>
                             </button>
-                            <button type="button" id="img-set-btn" class="photo-reset-btn" style="min-height:48px;min-width:48px;" title="이미지 설정" aria-label="이미지 설정 열기">
-                                <span><svg class="ic ic-lg" aria-hidden="true"><use href="#i-sliders"/></svg></span>
-                            </button>
                         </div>
                     </div>
                     <div id="img-bar" class="img-bar">
                         <div class="img-bar-row">
-                            <div class="img-bar-title"><b>이번 글에 쓸 이미지를 체크하세요</b><span id="img-count"></span>
-                                <div class="img-bar-sub"><button type="button" id="img-all-btn" class="linkbtn">전체 선택</button> · <button type="button" id="img-none-btn" class="linkbtn">모두 해제</button></div></div>
-                            <div class="img-bar-actions">
-                                <select id="img-provider" class="big-input" aria-label="이미지를 만들 AI"></select>
-                                <button type="button" id="img-gen-btn" class="pg-btn primary"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg> 선택한 이미지 만들기</button>
+                            <div class="img-bar-title">
+                                <div class="ibt-main"><b>사용할 이미지를 선택하세요</b><span id="img-count" class="img-count-pill zero">0장 선택</span></div>
+                                <div class="img-bar-sub"><button type="button" id="img-all-btn" class="linkbtn">전체 선택</button><button type="button" id="img-none-btn" class="linkbtn">모두 해제</button></div>
+                            </div>
+                            <div class="img-bar-act">
+                                <div class="img-bar-actions">
+                                    <select id="img-provider" class="big-input" aria-label="이미지를 만들 AI"></select>
+                                    <button type="button" id="img-gen-btn" class="pg-btn primary"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg> 선택한 이미지 만들기</button>
+                                </div>
+                                <div id="img-cost" class="img-cost"></div>
                             </div>
                         </div>
-                        <div id="img-cost" class="img-cost"></div>
-                        <button type="button" id="img-set-sum" class="linkbtn img-set-sum" aria-label="이미지 설정 열기"></button>
+                        <div class="img-set-row">
+                            <span class="img-set-label">이미지 설정</span>
+                            <div id="img-set-chips" class="img-chips"></div>
+                            <button type="button" id="img-set-sum" class="linkbtn img-set-sum" aria-label="이미지 설정 열기"></button>
+                        </div>
                         <div id="img-progress" class="img-progress" aria-live="polite"></div>
                         <div id="img-note" class="img-noteBox"></div>
                     </div>
@@ -2919,6 +3036,113 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
             scrollToEl('home-content-section');
         }
 
+        // ==================== 글 문체 (4가지) ====================
+        const TONES = [
+            { id: 'formal', label: '격식체', ex: '~했습니다 · ~입니다', sample: '오늘은 초등 영어 학습의 핵심 원칙을 정리해 드리겠습니다.',
+              rule: '모든 문장을 "~합니다, ~입니다, ~했습니다, ~하세요"처럼 격식 있는 존댓말(합쇼체)로 끝맺으세요. "~해요, ~이에요" 같은 해요체와 반말은 쓰지 마세요.' },
+            { id: 'soft', label: '부드러운 해요체', ex: '~했어요 · ~이에요', sample: '오늘은 초등 영어 학습에서 꼭 알아야 할 점을 정리해 봤어요.',
+              rule: '모든 문장을 "~해요, ~이에요, ~했어요, ~죠"처럼 부드러운 해요체로 끝맺으세요. "~합니다, ~입니다" 같은 합쇼체와 반말은 쓰지 마세요.' },
+            { id: 'chat', label: '친근한 대화체', ex: '~하셨죠? · ~해 보세요!', sample: '아이 영어, 어디서부터 시작할지 막막하셨죠? 같이 하나씩 풀어 봐요!',
+              rule: '독자에게 직접 말을 거는 대화체로 쓰세요. "~하셨죠?, ~해 보세요!, ~거예요"처럼 친근한 해요체로 끝맺고, 질문과 권유를 적절히 섞으세요. "~합니다, ~입니다" 같은 합쇼체와 반말은 쓰지 마세요.' },
+            { id: 'info', label: '간결한 정보체', ex: '짧은 문장 · 핵심 위주', sample: '초등 영어의 핵심은 세 가지입니다. 반복, 노출, 습관입니다.',
+              rule: '한 문장을 짧게(40자 안팎) 끊고 군더더기 없이 핵심만 "~합니다, ~입니다"로 쓰세요. 수식어와 감탄을 줄이고 수치·사실 중심으로 쓰세요. 반말은 쓰지 마세요.' }
+        ];
+        const TONE_BY_PERSONA = { parent: 'soft', student: 'chat', expert: 'formal', info: 'info' };
+        function toneById(id) { return TONES.filter(function (t) { return t.id === id; })[0] || null; }
+        function getTone() {
+            var saved = LS.get('dino_tone', '');
+            if (toneById(saved)) return saved;
+            var p = $('persona-select') ? $('persona-select').value : 'parent';
+            return TONE_BY_PERSONA[p] || 'formal';
+        }
+        function setTone(id) { if (toneById(id)) { LS.set('dino_tone', id); syncToneUI(); } }
+        function syncToneUI() {
+            var btn = $('tone-btn'); if (!btn) return;
+            var list = $('tone-list'), cur = toneById(getTone());
+            if (!list.children.length) {
+                list.innerHTML = TONES.map(function (t) {
+                    return '<li role="option" id="tone-opt-' + t.id + '" data-id="' + t.id + '" tabindex="-1"><span class="dd-opt-txt"><b>' + t.label + '</b><small>' + escHtml(t.ex) + '</small></span>' +
+                        '<svg class="dd-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></li>';
+                }).join('');
+            }
+            $('tone-name').textContent = cur.label; $('tone-ex').textContent = cur.ex;
+            $('tone-sample').textContent = '예) ' + cur.sample;
+            Array.from(list.children).forEach(function (li) { li.setAttribute('aria-selected', li.dataset.id === cur.id ? 'true' : 'false'); });
+        }
+        // 본문 프롬프트의 '문체' 항목에 선택한 말투 규칙을 덧붙임 (나머지 프롬프트는 그대로)
+        const _origGetPersonaStyle = getPersonaStyle;
+        getPersonaStyle = function (persona) {
+            var s = Object.assign({}, _origGetPersonaStyle(persona)), t = toneById(getTone());
+            if (t) {
+                s.tone = s.tone + '(말투 규칙: ' + t.rule + ' 이 규칙을 글 전체에 예외 없이 지키세요)';
+                s.examples = s.examples + ' ※ 예시 문구는 내용 참고용이며, 문장 끝 말투는 반드시 위 말투 규칙을 따르세요';
+            }
+            return s;
+        };
+        function setupToneDD() {
+            var dd = $('tone-dd'), btn = $('tone-btn'), list = $('tone-list');
+            function items() { return Array.from(list.children); }
+            function openDD(on, focusSel) {
+                dd.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+                if (on && focusSel) { var sel = items().filter(function (li) { return li.getAttribute('aria-selected') === 'true'; })[0] || items()[0]; setTimeout(function () { sel.focus(); }, 30); }
+            }
+            btn.addEventListener('click', function () { openDD(!dd.classList.contains('open'), false); });
+            btn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openDD(true, true); } });
+            list.addEventListener('click', function (e) {
+                var li = e.target.closest('li'); if (!li) return;
+                setTone(li.dataset.id); openDD(false); btn.focus();
+            });
+            list.addEventListener('keydown', function (e) {
+                var arr = items(), i = arr.indexOf(document.activeElement);
+                if (e.key === 'ArrowDown') { e.preventDefault(); arr[Math.min(arr.length - 1, i + 1)].focus(); }
+                else if (e.key === 'ArrowUp') { e.preventDefault(); arr[Math.max(0, i - 1)].focus(); }
+                else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (i >= 0) { setTone(arr[i].dataset.id); openDD(false); btn.focus(); } }
+                else if (e.key === 'Escape') { e.preventDefault(); openDD(false); btn.focus(); }
+                else if (e.key === 'Tab') { openDD(false); }
+            });
+            document.addEventListener('click', function (e) { if (!dd.contains(e.target)) openDD(false); });
+            $('persona-select').addEventListener('change', function () {
+                var id = TONE_BY_PERSONA[this.value];
+                if (id && id !== getTone()) { setTone(id); showToast('✍️ 문체를 \'' + toneById(id).label + '\'(으)로 맞췄어요. 아래에서 바꿀 수 있어요', 3200); }
+                else syncToneUI();
+            });
+            syncToneUI();
+        }
+        // 접기/펼치기 상자(더 설정하기 · 고급 설정)를 부드럽게 열고 닫기
+        function initAdvBoxes() {
+            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            document.querySelectorAll('details.adv-box').forEach(function (d) {
+                var sum = d.querySelector('summary'), body = d.querySelector('.adv-body'); if (!sum || !body) return;
+                d.classList.toggle('is-open', d.open);
+                d.addEventListener('toggle', function () { if (!d._busy) d.classList.toggle('is-open', d.open); });
+                sum.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    if (d._busy) return;
+                    var opening = !d.open;
+                    if (reduce) { d.open = opening; d.classList.toggle('is-open', opening); return; }
+                    d._busy = true; d.classList.toggle('is-open', opening);
+                    body.style.overflow = 'hidden';
+                    if (opening) {
+                        d.open = true; var h = body.scrollHeight;
+                        body.style.height = '0px'; body.style.opacity = '0'; void body.offsetHeight;
+                        body.style.transition = 'height .38s cubic-bezier(.4,0,.2,1), opacity .3s ease';
+                        body.style.height = h + 'px'; body.style.opacity = '1';
+                    } else {
+                        body.style.height = body.scrollHeight + 'px'; void body.offsetHeight;
+                        body.style.transition = 'height .34s cubic-bezier(.4,0,.2,1), opacity .25s ease';
+                        body.style.height = '0px'; body.style.opacity = '0';
+                    }
+                    var fin = false;
+                    function end(ev) {
+                        if (fin || (ev && ev.target !== body)) return;
+                        fin = true; body.removeEventListener('transitionend', end);
+                        body.style.cssText = ''; if (!opening) d.open = false; d._busy = false;
+                    }
+                    body.addEventListener('transitionend', end); setTimeout(function () { end(); }, 480);
+                });
+            });
+        }
+
         // ==================== 프로필 저장 (학원 소개 · 연락처 · 선택값) ====================
         function saveProfile() {
             var ad = document.querySelector('input[name="ad-intensity"]:checked');
@@ -2936,7 +3160,7 @@ button.tag-item:hover { border-color: var(--gold); color: var(--ink); }
             if (o.persona) $('persona-select').value = o.persona;
             if (o.ad) { var r = document.querySelector('input[name="ad-intensity"][value="' + o.ad + '"]'); if (r) r.checked = true; }
             $('contact-addr').value = o.addr || ''; $('contact-tel').value = o.tel || ''; $('contact-web').value = o.web || '';
-            updateContactNote();
+            updateContactNote(); syncToneUI();
         }
         function updateContactNote() { $('contact-note').textContent = contactLines().length ? ' + 학원 연락처' : ''; }
 
@@ -4180,7 +4404,7 @@ ${titleContext}${personaContext}${avoidContext()}
             syncImgSetUI();
             var n = curMode() === 'custom' ? ((IMGP.customPrompt || '').trim() ? 1 : 0) : IMG.sel.length;
             var cgb = $('custom-gen'); if (cgb && !IMG.busy) cgb.disabled = !(IMGP.customPrompt || '').trim() || !provs.length;
-            $('img-count').textContent = n ? ' · ' + n + '장 선택' : ' · 아직 선택한 이미지가 없어요';
+            $('img-count').textContent = n + '장 선택'; $('img-count').classList.toggle('zero', !n);
             if (IMG.busy) return;
             if (!provs.length) {
                 sel.classList.add('hidden'); btn.disabled = true; cost.textContent = '';
@@ -4202,7 +4426,7 @@ ${titleContext}${personaContext}${avoidContext()}
                 var m = await resolveImgModels(p);
                 var each = m.length ? imgPrice(p, m[0]) : null;
                 if (p !== IMG.provider) return;
-                cost.textContent = m.length ? ('사용 모델: ' + m[0] + ' · ' + (each != null ? '장당 약 ' + fmtUsd(each) + (n ? ' → ' + n + '장 약 ' + fmtUsd(each * n) : '') + ' (예상)' : '단가 정보 없음')) : '';
+                cost.innerHTML = m.length ? (escHtml(m[0]) + ' · ' + (each != null ? '장당 약 ' + fmtUsd(each) + (n ? ' → <b>' + n + '장 약 ' + fmtUsd(each * n) + '</b>' : '') + ' (예상)' : '단가 정보 없음')) : '';
             } catch (e) { cost.textContent = ''; }
         }
 
@@ -4489,7 +4713,11 @@ ${titleContext}${personaContext}${avoidContext()}
             document.querySelectorAll('#imgset-modal .opt').forEach(function (b) {
                 b.setAttribute('aria-pressed', IMGSET[b.dataset.key] === b.dataset.v ? 'true' : 'false');
             });
-            var s = $('img-set-sum'); if (s) s.textContent = imgSetSummary();
+            var s = $('img-set-sum'); if (s) s.innerHTML = ICO('sliders') + ' 설정 바꾸기';
+            var ch = $('img-set-chips');
+            if (ch) ch.innerHTML = [IMGSET_LABEL.ratio[IMGSET.ratio], IMGSET_LABEL.style[IMGSET.style], IMGSET_LABEL.color[IMGSET.color],
+                IMGSET.quality !== 'low' ? IMGSET_LABEL.quality[IMGSET.quality] : null, IMGSET.notext === '1' ? '글자 없음' : null].filter(Boolean)
+                .map(function (t) { return '<span class="img-chip">' + escHtml(t) + '</span>'; }).join('');
         }
         function openImgSet() {
             syncImgSetUI();
@@ -4695,6 +4923,7 @@ ${titleContext}${personaContext}${avoidContext()}
         }
 
         function setupV42() {
+            setupToneDD(); initAdvBoxes();
             // 글자수
             $('len-range').addEventListener('input', function () { setLen(this.value, true); });
             $('len-num').addEventListener('input', function () { var v = parseInt(this.value, 10); if (v >= LEN_MIN) setLen(v, true); });
@@ -4765,7 +4994,6 @@ ${titleContext}${personaContext}${avoidContext()}
             $('custom-copy').addEventListener('click', function () { copyToClipboard((IMGP.customPrompt || '').trim(), '✅ 이미지 문구를 복사했어요'); });
             syncPmUI();
             // 이미지 설정 팝업
-            $('img-set-btn').addEventListener('click', openImgSet);
             $('img-set-sum').addEventListener('click', openImgSet);
             $('imgset-close').addEventListener('click', closeImgSet);
             $('imgset-done').addEventListener('click', closeImgSet);
